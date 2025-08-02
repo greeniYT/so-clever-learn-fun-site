@@ -1,0 +1,103 @@
+<!DOCTYPE html><!--
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+--><html ng-app="index" ng-controller="indexController"><head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densitydpi=medium-dpi">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+        <link rel="icon" type="image/png" href="images/logo-64.png">
+        <link rel="icon" type="image/png" sizes="144x144" href="images/logo-144.png">
+        <link rel="apple-touch-icon" type="image/png" href="images/logo-144.png">
+        <link rel="stylesheet" type="text/css" href="css/app.css">
+
+	<script src="js/postscribe.min.js"></script>
+
+        <title ng-bind="page.title | translate">OffiDocs online Linux apps running via web browser</title>
+	<meta name="description" content="Online Linux desktop apps that  work with any file using your web browser - OffiDocs">
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-117545413-1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'UA-117545413-1');
+</script>
+
+
+<script async="" src="js/adsbygoogle.js" crossorigin="anonymous"></script>
+
+    </head>
+    <body ng-class="page.bodyClassName">
+
+        <!-- Content for logged-in users -->
+        <div ng-if="!expectedCredentials">
+        
+            <!-- Global status/error dialog -->
+            <div ng-class="{shown: guacNotification.getStatus()}" class="status-outer">
+                <div class="status-middle">
+                    <guac-notification notification="guacNotification.getStatus()"></guac-notification>
+                </div>
+            </div>
+            
+            <div id="content" ng-view="">
+            </div>
+            
+        </div>
+
+        <!-- Login screen for logged-out users -->
+        <guac-login ng-show="expectedCredentials" help-text="loginHelpText" form="expectedCredentials" values="acceptedCredentials"></guac-login>
+
+        <!-- Reformat URL for AngularJS if query parameters are present -->
+        <script type="text/javascript" src="js/relocateParameters.js"></script>
+
+        <!-- Utility libraries -->
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/lodash.min.js"></script>
+
+        <!-- AngularJS -->
+        <script type="text/javascript" src="js/angular.min.js"></script>
+        <script type="text/javascript" src="js/angular-cookies.min.js"></script>
+        <script type="text/javascript" src="js/angular-route.min.js"></script>
+        <script type="text/javascript" src="js/angular-touch.min.js"></script>
+
+        <!-- Internationalization -->
+        <script type="text/javascript" src="js/messageformat.min.js"></script>
+        <script type="text/javascript" src="js/angular-translate.min.js"></script>
+        <script type="text/javascript" src="js/angular-translate-interpolation-messageformat.min.js"></script>
+        <script type="text/javascript" src="js/angular-translate-loader-static-files.min.js"></script>
+
+        <!-- Polyfills for Blob and the FileSaver API -->
+        <script type="text/javascript" src="js/Blob.js"></script>
+        <script type="text/javascript" src="js/FileSaver.min.js"></script>
+
+        <!-- Allow arbitrary ordering of Angular module creation and retrieval -->
+        <script type="text/javascript" src="js/angular-module-shim.js"></script>
+
+        <!-- Web application -->
+        <script type="text/javascript" src="js/app.js"></script>
+
+
+	
+
+    
+
+</body></html>
